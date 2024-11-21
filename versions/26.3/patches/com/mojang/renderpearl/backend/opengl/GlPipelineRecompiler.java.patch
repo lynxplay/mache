@@ -1,0 +1,43 @@
+--- a/com/mojang/renderpearl/backend/opengl/GlPipelineRecompiler.java
++++ b/com/mojang/renderpearl/backend/opengl/GlPipelineRecompiler.java
+@@ -149,8 +_,7 @@
+                 int descriptorSet = Spvc.spvc_compiler_get_decoration(compiler, resource.id(), Spv.SpvDecorationDescriptorSet);
+                 int binding = Spvc.spvc_compiler_get_decoration(compiler, resource.id(), Spv.SpvDecorationBinding);
+                 switch (resourceType) {
+-                    case 1:
+-                    case 2:
++                    case 1, 2 -> {
+                         String blockName = String.format(Locale.ROOT, "_uniform_instance_%02d_%02d", descriptorSet, binding);
+                         if (SHADER_DEBUG_MODE) {
+                             String existingBlockName = Spvc.spvc_compiler_get_name(compiler, resource.base_type_id());
+@@ -161,19 +_,10 @@
+ 
+                         Spvc.spvc_compiler_set_name(compiler, resource.id(), blockName);
+                         Spvc.spvc_compiler_set_name(compiler, resource.base_type_id(), String.format(Locale.ROOT, "_uniform_%02d_%02d", descriptorSet, binding));
+-                    case 3:
+-                    case 4:
+-                    case 5:
+-                    case 8:
+-                    default:
+-                        break;
+-                    case 6:
+-                    case 7:
+-                    case 10:
+-                    case 11:
+                         Spvc.spvc_compiler_set_name(compiler, resource.id(), String.format(Locale.ROOT, "_uniform_%02d_%02d", descriptorSet, binding));
+-                        break;
+-                    case 9:
++                    }
++                    case 3, 4, 5, 8, 6, 7, 10, 11 -> Spvc.spvc_compiler_set_name(compiler, resource.id(), String.format(Locale.ROOT, "_uniform_%02d_%02d", descriptorSet, binding));
++                    case 9 -> {
+                         String blockName = "_push_constants_instance";
+                         if (SHADER_DEBUG_MODE) {
+                             String existingBlockName = Spvc.spvc_compiler_get_name(compiler, resource.base_type_id());
+@@ -184,6 +_,7 @@
+ 
+                         Spvc.spvc_compiler_set_name(compiler, resource.id(), blockName);
+                         Spvc.spvc_compiler_set_name(compiler, resource.base_type_id(), "_push_constants");
++                    }
+                 }
+             }
+         }
